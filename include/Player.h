@@ -21,7 +21,7 @@ public:
     void reset();
     bool collidesWith(const Obstacle& obstacle) const;
 
-    RectangleRenderObject& getShape();
-    const RectangleRenderObject& getShape() const;
+    RectangleRenderObject& getShape() { return shape; }
+    const RectangleRenderObject& getShape() const { return shape; }
     friend std::ostream& operator<<(std::ostream& os, const Player& player);
 };

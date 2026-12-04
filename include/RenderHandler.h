@@ -1,18 +1,19 @@
 #pragma once
 
+#include <ostream>
 #include <SFML/Graphics.hpp>
 #include <RenderObject.h>
 #include <string>
 #include <vector>
 
 class RenderHandler {
-    private:
+private:
     sf::RenderWindow* window;
     std::vector<RenderObject*> renderObjects;
-    
-    public:
+
+public:
     explicit RenderHandler(sf::RenderWindow& renderWindow);
-    void setResolution(const int x, const int y);
+    void setResolution(int x, int y);
     void changeWindowName(const std::string& name);
     void addObjectsToRender(RenderObject& object);
     void update();

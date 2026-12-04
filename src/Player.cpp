@@ -1,6 +1,5 @@
 #include "Player.h"
 #include "Obstacle.h"
-#include <ostream>
 
 Player::Player(sf::Color color)
     : shape({64.f, 64.f}, color) {
@@ -13,7 +12,7 @@ void Player::setPosition(const sf::Vector2f& position) {
 
 void Player::jump() {
     if (onGround) {
-        verticalSpeed = -550.f;
+        verticalSpeed = -650.f;
         onGround = false;
     }
 }
@@ -40,14 +39,6 @@ void Player::reset() {
 bool Player::collidesWith(const Obstacle& obstacle) const {
     const sf::FloatRect playerBounds{shape.getPosition(), shape.getSize()};
     return playerBounds.findIntersection(obstacle.getBounds()).has_value();
-}
-
-RectangleRenderObject& Player::getShape() {
-    return shape;
-}
-
-const RectangleRenderObject& Player::getShape() const {
-    return shape;
 }
 
 std::ostream& operator<<(std::ostream& os, const Player& player) {

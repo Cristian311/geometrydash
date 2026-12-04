@@ -1,3 +1,5 @@
+#pragma once
+
 #include <ostream>
 #include <SFML/Graphics.hpp>
 #include <RenderObject.h>

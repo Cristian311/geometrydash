@@ -1,20 +1,23 @@
 #pragma once
 
 #include <ostream>
-#include <SFML/Graphics.hpp>
-#include <RenderHandler.h>
-#include <Player.h>
-#include <Obstacle.h>
 #include <vector>
+#include "SFML/Graphics.hpp"
+#include "RenderHandler.h"
+#include "Player.h"
+#include "Obstacle.h"
+#include "Level.h"
 
 class Game {
 private:
     sf::RenderWindow& window;
     RenderHandler renderer;
     Player player;
+    int playing_level_id;
     std::vector<Obstacle> obstacles;
+    std::vector<Level> levels;
     sf::Clock clock;
-
+    float debugPrintTimer = 0;
     void handleEvents();
     void update();
     void render();
