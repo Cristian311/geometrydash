@@ -19,7 +19,7 @@ public:
     Obstacle(const Obstacle& other) = default;
     Obstacle& operator=(const Obstacle& other) = default;
 
-    void update(const float deltaSeconds, const float speedPixelsPerSecond, const float cameraGridX, const Grid& grid) override;
+    void update(float cameraGridX, const Grid& grid) override;
     void reset() override;
     sf::FloatRect getBounds() const { return {shape.getPosition(), {width, height}}; }
 

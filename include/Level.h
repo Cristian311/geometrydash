@@ -42,19 +42,14 @@ private:
 
     std::vector<std::unique_ptr<LevelObject>> levelObjects;
     std::size_t pivot = 0;
-    std::vector<RenderObject*> renderObjects;
-    std::vector<Obstacle> obstacles;
-    std::vector<RectangleRenderObject> blocks;
 
     static int count;
     int level_id;
 
-    bool isPlaying;
-    float playtime;
-    float currentPlayerPosition;
-    float currentPlayerGridX;
-
-    void updateRenderObjects(const float currentPlayerPosition);
+    bool isPlaying = false;
+    float playtime = 0.f;
+    float currentPlayerPosition = 0.f;
+    float currentPlayerGridX = 0.f;
 public:
     Level(const std::string& name, int id, int stars, LevelDifficulty difficulty, Player* player);
 
@@ -65,14 +60,14 @@ public:
     const std::string& getName() const { return name; }
     int getStars() const { return stars; }
     LevelDifficulty getLevelDifficulty() const { return difficulty; }
-    const std::vector<RenderObject*>& getRenderObjects() const { return renderObjects; }
     std::vector<std::unique_ptr<LevelObject>>& getLevelObjects() { return levelObjects; }
 
-    float getSpeed(Speed speed);
-    
-    bool isLevelPlaying() { return isPlaying; }
+    static float getSpeed(Speed speed);
+
+    bool isLevelPlaying() const { return isPlaying; }
 
     void addObstacle(const Obstacle& obstacle);
+    void addBlock(const Block& block);
     void update(const float deltaSeconds);
     void reset();
     int play();

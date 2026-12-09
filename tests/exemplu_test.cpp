@@ -57,21 +57,24 @@ int main() {
 
     std::cerr << "Player jump tests\n";
     Player player;
-    player.setPosition({40.f, 36.f});
+    player.setPosition({1.f, 0.f});
+    const float groundScreenY = player.getShape().getPosition().y;
     player.getShape().setName("Player");
     player.jump();
-    player.update(0.1f, 100.f);
+    player.update(0.1f);
     const float jumpPosition = player.getShape().getPosition().y;
-    assert(jumpPosition < 36.f);
-    player.update(1.f, 100.f);
+    assert(jumpPosition < groundScreenY);
+    player.update(1.f);
     const float landingPosition = player.getShape().getPosition().y;
-    assert(std::abs(landingPosition - 36.f) < 0.001f);
+    assert(std::abs(landingPosition - groundScreenY) < 0.001f);
     const std::string playerName = player.getShape().getName();
     assert(playerName == "Player");
 
     std::cerr << "Collision tests\n";
-    Obstacle obstacle({50.f, 40.f}, 60.f, 60.f);
-    player.setPosition({40.f, 40.f});
+    Grid grid;
+    Obstacle obstacle({1.f, 0.f}, 60.f, 60.f);
+    obstacle.update(0.f, grid);
+    player.setPosition({1.f, 0.f});
     assert(player.collidesWith(obstacle));
     obstacle.getShape().setPosition({500.f, 40.f});
     assert(!player.collidesWith(obstacle));

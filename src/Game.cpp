@@ -1,11 +1,8 @@
 #include "Game.h"
 #include <iostream>
 
-constexpr float groundMargin = 25.f;
-constexpr float playerHeight = 64.f;
 constexpr float obstacleWidth = 60.f;
 constexpr float obstacleHeight = 60.f;
-constexpr float obstacleStartOffset = 120.f;
 
 Game::Game(sf::RenderWindow& renderWindow)
     : window(renderWindow), renderer(renderWindow), player(sf::Color::Green) {
@@ -67,9 +64,10 @@ void Game::update() {
 }
 
 void Game::reset() {
-    player.reset();
-    for (Obstacle& obstacle : obstacles) {
-        obstacle.reset();
+    if (currentLevel) {
+        currentLevel->reset();
+    } else {
+        player.reset();
     }
     clock.restart();
 }
@@ -90,10 +88,7 @@ void Game::run() {
 
 std::ostream& operator<<(std::ostream& os, const Game& game) {
     os << "Game{\n"
-       << game.player << "\n";
-    for (const Obstacle& obstacle : game.obstacles) {
-        os << obstacle << "\n";
-    }
-    os << game.renderer << "}";
+       << game.player << "\n"
+       << game.renderer << "}";
     return os;
 }

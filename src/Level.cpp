@@ -14,58 +14,60 @@ int Level::play() {
     return this->id;
 }
 void Level::reset() {
+    playtime = 0.f;
+    currentPlayerPosition = 0.f;
+    currentPlayerGridX = 0.f;
+    pivot = 0;
     player->reset();
-    for(const auto& levelobject : levelObjects)
+    for (const auto& levelobject : levelObjects) {
         levelobject->reset();
+    }
 }
+
 void Level::addObstacle(const Obstacle& obstacle) {
     levelObjects.push_back(std::make_unique<Obstacle>(obstacle));
 }
 
+void Level::addBlock(const Block& block) {
+    levelObjects.push_back(std::make_unique<Block>(block));
+}
 
-float Level::getSpeed(Speed speed){
-    switch(speed){
+float Level::getSpeed(Speed speed) {
+    switch (speed) {
         case Speed::Slow:
-            return 0.6f;
-            break;
+            return 5.f;
         case Speed::Medium:
-            return 1.f;
-            break;
+            return 7.f;
         case Speed::Fast:
-            return 2.f;
-            break;
+            return 9.f;
         case Speed::Very_Fast:
-            return 3.5f;
-            break;
+            return 11.f;
         default:
-            return 1.f;
+            return 7.f;
     }
 }
 
-int i = 0;
-
 void Level::update(const float deltaSeconds) {
-    if(!isPlaying)
+    if (!isPlaying) {
         return;
-    const float speed = getSpeed(this->speed);
+    }
+
+    const float speedBlocksPerSecond = getSpeed(this->speed);
 
     playtime += deltaSeconds;
-    currentPlayerPosition = playtime * GridWidth * speed;
-    currentPlayerGridX = currentPlayerPosition / GridWidth;
-    const float speedPixelsPerSecond = GridWidth * speed;
+    currentPlayerPosition = playtime * grid.getCellWidth() * speedBlocksPerSecond;
+    currentPlayerGridX = currentPlayerPosition / grid.getCellWidth();
 
-    for(const auto& lvlobj : levelObjects){
-        lvlobj->update(deltaSeconds, speedPixelsPerSecond, currentPlayerGridX, grid);
+    for (const auto& lvlobj : levelObjects) {
+        lvlobj->update(currentPlayerGridX, grid);
         if (auto* obstacle = dynamic_cast<Obstacle*>(lvlobj.get())) {
-            if(player->collidesWith(*obstacle)){
+            if (player->collidesWith(*obstacle)) {
                 reset();
+                break;
             }
-        } else if (auto* block = dynamic_cast<Block*>(lvlobj.get())) {
+        } else if ([[maybe_unused]] auto* block = dynamic_cast<Block*>(lvlobj.get())) {
 
         }
-        
-        //std::cout << "Obstacle X: " << levelobject->getGridPosition().x << '\n';
     }
-    //std::cout<< i++ <<'.' << "currentPlayerPosition: " << currentPlayerPosition << ' ' << "currentPlayerGridX: " << currentPlayerGridX << '\n';
 }
 

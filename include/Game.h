@@ -13,12 +13,11 @@ private:
     sf::RenderWindow& window;
     RenderHandler renderer;
     Player player;
-    int playing_level_id;
-    std::vector<Obstacle> obstacles;
+    int playing_level_id = -1;
     std::vector<Level> levels;
-    Level* currentLevel;
+    Level* currentLevel = nullptr;
     sf::Clock clock;
-    float debugPrintTimer = 0;
+    float debugPrintTimer = 0.f;
     void handleEvents();
     void update();
     void render();

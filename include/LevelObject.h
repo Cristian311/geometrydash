@@ -21,7 +21,7 @@ public:
     virtual RenderObject& getShape() = 0;
     virtual const RenderObject& getShape() const = 0;
     
-    virtual void update(const float deltaSeconds, const float speedPixelsPerSecond, const float cameraGridX, const Grid& grid) {}
+    virtual void update(float /*cameraGridX*/, const Grid& /*grid*/) {}
     virtual void reset() {}
     sf::Vector2f getGridPosition() const { return gridPosition; }
     void setGridPosition(sf::Vector2f pos) { gridPosition = pos; }

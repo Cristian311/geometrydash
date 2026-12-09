@@ -14,7 +14,7 @@ Obstacle::Obstacle(sf::Vector2f gridPosition, float width, float height,
       width(width),
       height(height) {}
 
-void Obstacle::update(const float deltaSeconds, const float speedPixelsPerSecond, const float cameraGridX, const Grid& grid) {
+void Obstacle::update(float cameraGridX, const Grid& grid) {
     shape.setPosition(grid.gridToScreen(gridPosition, cameraGridX));
 }
 
