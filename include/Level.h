@@ -10,6 +10,8 @@
 #include <LevelObject.h>
 #include "Player.h"
 #include "Block.h"
+#include <Grid.h>
+
 constexpr float GridHeight = 64.f;
 constexpr float GridWidth = 64.f;
 
@@ -20,6 +22,7 @@ enum class LevelDifficulty{
     Insane,
     Demon
 };
+
 enum class Speed{
     Slow,
     Medium,
@@ -35,6 +38,8 @@ private:
     LevelDifficulty difficulty;
     Speed speed;
     Player* player;
+    Grid grid;
+
     std::vector<std::unique_ptr<LevelObject>> levelObjects;
     std::size_t pivot = 0;
     std::vector<RenderObject*> renderObjects;
@@ -66,9 +71,9 @@ public:
     float getSpeed(Speed speed);
     
     bool isLevelPlaying() { return isPlaying; }
-    
+
     void addObstacle(const Obstacle& obstacle);
-    void update(const float deltaSeconds, const float windowWidth, const float groundY);
+    void update(const float deltaSeconds);
     void reset();
     int play();
 };

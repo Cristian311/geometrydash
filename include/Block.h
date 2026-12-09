@@ -18,7 +18,7 @@ public:
     Block& operator=(const Block& other) = default;
 
     sf::FloatRect getBounds() const { return {shape.getPosition(), shape.getSize()}; }
-    void update(float deltaSeconds, float windowWidth, float groundY, const float speedPixelsPerSecond);
+    void update(const float deltaSeconds, const float speedPixelsPerSecond, const float cameraGridX, const Grid& grid) override;
     void reset() { return;}
     RectangleRenderObject& getShape() override { return shape; }
     const RectangleRenderObject& getShape() const override { return shape; }

@@ -8,18 +8,14 @@ constexpr float obstacleHeight = 60.f;
 constexpr float obstacleStartOffset = 120.f;
 
 Game::Game(sf::RenderWindow& renderWindow)
-    : window(renderWindow),
-      renderer(renderWindow),
-      player(sf::Color::Green) {
+    : window(renderWindow), renderer(renderWindow), player(sf::Color::Green) {
     const sf::Vector2u windowSize = window.getSize();
-    const float groundY = static_cast<float>(windowSize.y) - groundMargin;
 
-    player.setPosition({80.f, groundY - playerHeight});
+    player.setPosition({1.25f, 0.f});
     Level& level = levels.emplace_back("Stereo Madness", 0, 1, LevelDifficulty::Easy, &player);
     Obstacle initialObstacle(
         {
-            static_cast<float>(windowSize.x) - obstacleStartOffset,
-            groundY - obstacleHeight
+            12.5f, 0.f
         },
         obstacleWidth,
         obstacleHeight
@@ -50,26 +46,24 @@ void Game::handleEvents() {
 }
 
 void Game::update() {
-    const sf::Vector2u windowSize = window.getSize();
     const float deltaSeconds = clock.restart().asSeconds();
-    const float groundY = static_cast<float>(windowSize.y) - groundMargin;
-    player.update(deltaSeconds, groundY);
+    player.update(deltaSeconds);
 
     
-    Level* currentLevel = levels[playing_level_id].isLevelPlaying()
+    this->currentLevel = levels[playing_level_id].isLevelPlaying()
                           ? &levels[playing_level_id]
                           : nullptr;
 
     if (currentLevel) {
-        currentLevel->update(deltaSeconds, windowSize.x, groundY);
+        currentLevel->update(deltaSeconds);
     }
-    /*
+    
     debugPrintTimer += deltaSeconds;
     if (debugPrintTimer >= 0.5f) {
         std::cout << *this << '\n';
         debugPrintTimer = 0.f;
     }
-    */
+    
 }
 
 void Game::reset() {

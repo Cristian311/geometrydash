@@ -1,7 +1,7 @@
 #include "Obstacle.h"
-
-Obstacle::Obstacle(sf::Vector2f position, float width, float height,
-                   sf::Vector2f gridPosition, float scale, sf::Angle rotation)
+#include "Grid.h"
+Obstacle::Obstacle(sf::Vector2f gridPosition, float width, float height,
+                    float scale, sf::Angle rotation)
     : LevelObject(gridPosition, scale, rotation),
       shape(
         sf::PrimitiveType::Triangles,
@@ -12,24 +12,14 @@ Obstacle::Obstacle(sf::Vector2f position, float width, float height,
         }
       ),
       width(width),
-      height(height),
-      initialPosition(position) {
-    shape.setPosition(position);
-}
+      height(height) {}
 
-constexpr float GridSize = 64.f;
-void Obstacle::update(float deltaSeconds, float windowWidth, float groundY, const float speedPixelsPerSecond) {
-    shape.move({-speedPixelsPerSecond * deltaSeconds, 0.f});
-
-    if (shape.getPosition().x + width < 0.f) {
-        shape.setPosition({windowWidth, groundY - height});
-    }
-    
-    gridPosition = sf::Vector2f(shape.getPosition().x / GridSize, shape.getPosition().y / GridSize );
+void Obstacle::update(const float deltaSeconds, const float speedPixelsPerSecond, const float cameraGridX, const Grid& grid) {
+    shape.setPosition(grid.gridToScreen(gridPosition, cameraGridX));
 }
 
 void Obstacle::reset() {
-    shape.setPosition(initialPosition);
+    
 }
 
 std::ostream& operator<<(std::ostream& os, const Obstacle& obstacle) {

@@ -1,11 +1,12 @@
 #pragma once
 #include "SFML/Graphics.hpp"
 #include <RenderObject.h>
-
+#include <Grid.h>
 class LevelObject
 {
 protected:
     sf::Vector2f gridPosition{0.f, 0.f};
+    sf::Vector2f initialPosition{0.f, 0.f};
     float scale = 1.f;
     sf::Angle rotation = sf::degrees(0.f);
 
@@ -13,14 +14,14 @@ public:
     LevelObject(sf::Vector2f gridPosition = {0.f, 0.f},
                 float scale = 1.f,
                 sf::Angle rotation = sf::degrees(0.f))
-        : gridPosition(gridPosition), scale(scale), rotation(rotation) {}
+        : gridPosition(gridPosition), initialPosition(gridPosition), scale(scale), rotation(rotation) {}
 
     virtual ~LevelObject() = default;
 
     virtual RenderObject& getShape() = 0;
     virtual const RenderObject& getShape() const = 0;
     
-    virtual void update(float /*deltaSeconds*/, float /*windowWidth*/, float /*groundY*/, const float /*speedPixelsPerSecond*/) {}
+    virtual void update(const float deltaSeconds, const float speedPixelsPerSecond, const float cameraGridX, const Grid& grid) {}
     virtual void reset() {}
     sf::Vector2f getGridPosition() const { return gridPosition; }
     void setGridPosition(sf::Vector2f pos) { gridPosition = pos; }

@@ -5,7 +5,7 @@ int Level::count = 0;
 
 Level::Level(const std::string &name, int id, int stars, LevelDifficulty difficulty, Player* player)
     : name(name), id(id), stars(stars), difficulty(difficulty), player(player), level_id(count++) {
-    speed = Speed::Very_Fast;
+    speed = Speed::Medium;
 }
 
 int Level::play() {
@@ -32,10 +32,10 @@ float Level::getSpeed(Speed speed){
             return 1.f;
             break;
         case Speed::Fast:
-            return 1.7f;
+            return 2.f;
             break;
         case Speed::Very_Fast:
-            return 2.5f;
+            return 3.5f;
             break;
         default:
             return 1.f;
@@ -43,7 +43,8 @@ float Level::getSpeed(Speed speed){
 }
 
 int i = 0;
-void Level::update(const float deltaSeconds, const float windowWidth, const float groundY) {
+
+void Level::update(const float deltaSeconds) {
     if(!isPlaying)
         return;
     const float speed = getSpeed(this->speed);
@@ -54,7 +55,7 @@ void Level::update(const float deltaSeconds, const float windowWidth, const floa
     const float speedPixelsPerSecond = GridWidth * speed;
 
     for(const auto& lvlobj : levelObjects){
-        lvlobj->update(deltaSeconds, windowWidth, groundY, speedPixelsPerSecond);
+        lvlobj->update(deltaSeconds, speedPixelsPerSecond, currentPlayerGridX, grid);
         if (auto* obstacle = dynamic_cast<Obstacle*>(lvlobj.get())) {
             if(player->collidesWith(*obstacle)){
                 reset();

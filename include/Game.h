@@ -16,6 +16,7 @@ private:
     int playing_level_id;
     std::vector<Obstacle> obstacles;
     std::vector<Level> levels;
+    Level* currentLevel;
     sf::Clock clock;
     float debugPrintTimer = 0;
     void handleEvents();
