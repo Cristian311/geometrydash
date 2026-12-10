@@ -4,6 +4,7 @@
 #include "RenderHandler.h"
 #include "Player.h"
 #include "Level.h"
+#include <MenuHandler.h>
 
 enum class GameState {
     Main_Menu,
@@ -25,6 +26,7 @@ private:
     Level* currentLevel = nullptr;
     int playing_level_id = -1;
     
+    MenuHandler menuHandler;
 
     sf::Clock clock;
     float debugPrintTimer = 0.f;

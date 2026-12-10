@@ -27,4 +27,10 @@ public:
             groundY - (gridPos.y + 1.f) * cellHeight
         };
     }
+    sf::Vector2f gridToScreen(sf::Vector2f gridPos) const {
+        return {
+            gridPos.x * cellWidth,
+            gridPos.y * cellHeight
+        };
+    }
 };

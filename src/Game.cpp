@@ -5,7 +5,10 @@ constexpr float obstacleWidth = 60.f;
 constexpr float obstacleHeight = 60.f;
 
 Game::Game(sf::RenderWindow& renderWindow)
-    : window(renderWindow), renderer(renderWindow), player(sf::Color::Green) {
+    : window(renderWindow),
+      renderer(renderWindow),
+      player(sf::Color::Green),
+      menuHandler(renderWindow.getSize()) {
     const sf::Vector2u windowSize = window.getSize();
     //window settings
     window.setVerticalSyncEnabled(true);
@@ -28,6 +31,13 @@ Game::Game(sf::RenderWindow& renderWindow)
     }
     player.setPosition({1.25f, 0.f});
     renderer.addObjectsToRender(player.getShape());
+    
+    Menu* activeMenu = menuHandler.getActiveMenu();
+    if (activeMenu) {
+        for (auto& button : activeMenu->getRenderObjects()) {
+            renderer.addObjectsToRender(button);
+        }
+    }
 
     playing_level_id = level.play();
 }

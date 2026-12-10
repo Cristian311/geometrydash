@@ -6,7 +6,6 @@
 
 class TextRenderObject : public RenderObject {
 private:
-    sf::Font font;
     sf::Text text;
     void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
 
