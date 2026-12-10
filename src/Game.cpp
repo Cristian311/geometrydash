@@ -7,8 +7,12 @@ constexpr float obstacleHeight = 60.f;
 Game::Game(sf::RenderWindow& renderWindow)
     : window(renderWindow), renderer(renderWindow), player(sf::Color::Green) {
     const sf::Vector2u windowSize = window.getSize();
+    //window settings
+    window.setVerticalSyncEnabled(true);
+    renderer.changeWindowName("Geometry Dash");
+    renderer.setResolution(static_cast<int>(windowSize.x), static_cast<int>(windowSize.y));
 
-    player.setPosition({1.25f, 0.f});
+    //level init
     Level& level = levels.emplace_back("Stereo Madness", 0, 1, LevelDifficulty::Easy, &player);
     Obstacle initialObstacle(
         {
@@ -19,15 +23,13 @@ Game::Game(sf::RenderWindow& renderWindow)
     );
     level.addObstacle(initialObstacle);
 
-    for (const auto& lvlobj : level.getLevelObjects()) {
-        renderer.addObjectsToRender(lvlobj->getShape());
+    for (const auto& levelObject : level.getLevelObjects()) {
+        renderer.addObjectsToRender(levelObject->getShape());
     }
-    playing_level_id = level.play();
-    
-    window.setVerticalSyncEnabled(true);
-    renderer.changeWindowName("Geometry Dash");
-    renderer.setResolution(static_cast<int>(windowSize.x), static_cast<int>(windowSize.y));
+    player.setPosition({1.25f, 0.f});
     renderer.addObjectsToRender(player.getShape());
+
+    playing_level_id = level.play();
 }
 
 void Game::handleEvents() {
@@ -46,7 +48,6 @@ void Game::update() {
     const float deltaSeconds = clock.restart().asSeconds();
     player.update(deltaSeconds);
 
-    
     this->currentLevel = levels[playing_level_id].isLevelPlaying()
                           ? &levels[playing_level_id]
                           : nullptr;
@@ -54,13 +55,12 @@ void Game::update() {
     if (currentLevel) {
         currentLevel->update(deltaSeconds);
     }
-    
+
     debugPrintTimer += deltaSeconds;
     if (debugPrintTimer >= 0.5f) {
         std::cout << *this << '\n';
         debugPrintTimer = 0.f;
     }
-    
 }
 
 void Game::reset() {

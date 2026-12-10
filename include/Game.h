@@ -1,23 +1,34 @@
 #pragma once
 
 #include <ostream>
-#include <vector>
-#include "SFML/Graphics.hpp"
 #include "RenderHandler.h"
 #include "Player.h"
-#include "Obstacle.h"
 #include "Level.h"
+
+enum class GameState {
+    Main_Menu,
+    Customize,
+    Pause,
+    Playing,
+    Level_Editor,
+    Levels_List,
+    Settings
+};
 
 class Game {
 private:
     sf::RenderWindow& window;
     RenderHandler renderer;
     Player player;
-    int playing_level_id = -1;
+
     std::vector<Level> levels;
     Level* currentLevel = nullptr;
+    int playing_level_id = -1;
+    
+
     sf::Clock clock;
     float debugPrintTimer = 0.f;
+
     void handleEvents();
     void update();
     void render();
