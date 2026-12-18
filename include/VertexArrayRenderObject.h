@@ -13,6 +13,6 @@ private:
 
 public:
     VertexArrayRenderObject(sf::PrimitiveType primitiveType, const std::vector<sf::Vertex>& vertices);
-    std::size_t getVertexCount() const;
+    std::size_t getVertexCount() const { return vertexArray.getVertexCount(); }
     friend std::ostream& operator<<(std::ostream& os, const VertexArrayRenderObject& object);
 };

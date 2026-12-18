@@ -1,37 +1,45 @@
 #include "Game.h"
-#include <ostream>
+#include <iostream>
 
-const float groundMargin = 25.f;
-const float playerHeight = 64.f;
-const float obstacleWidth = 60.f;
-const float obstacleHeight = 60.f;
-const float obstacleStartOffset = 120.f;
+constexpr float obstacleWidth = 60.f;
+constexpr float obstacleHeight = 60.f;
 
 Game::Game(sf::RenderWindow& renderWindow)
     : window(renderWindow),
       renderer(renderWindow),
-      player(sf::Color::Green) {
+      player(sf::Color::Green),
+      menuHandler(renderWindow.getSize()) {
     const sf::Vector2u windowSize = window.getSize();
-    const float groundY = static_cast<float>(windowSize.y) - groundMargin;
+    //window settings
+    window.setVerticalSyncEnabled(true);
+    renderer.changeWindowName("Geometry Dash");
+    renderer.setResolution(static_cast<int>(windowSize.x), static_cast<int>(windowSize.y));
 
-    player.setPosition({80.f, groundY - playerHeight});
-
+    //level init
+    Level& level = levels.emplace_back("Stereo Madness", 0, 1, LevelDifficulty::Easy, &player);
     Obstacle initialObstacle(
         {
-            static_cast<float>(windowSize.x) - obstacleStartOffset,
-            groundY - obstacleHeight
+            12.5f, 0.f
         },
         obstacleWidth,
         obstacleHeight
     );
-    obstacles.push_back(initialObstacle);
+    level.addObstacle(initialObstacle);
 
-    renderer.changeWindowName("Geometry Dash");
-    renderer.setResolution(static_cast<int>(windowSize.x), static_cast<int>(windowSize.y));
-    renderer.addObjectsToRender(player.getShape());
-    for (Obstacle& obstacle : obstacles) {
-        renderer.addObjectsToRender(obstacle.getShape());
+    for (const auto& levelObject : level.getLevelObjects()) {
+        renderer.addObjectsToRender(levelObject->getShape());
     }
+    player.setPosition({1.25f, 0.f});
+    renderer.addObjectsToRender(player.getShape());
+    
+    Menu* activeMenu = menuHandler.getActiveMenu();
+    if (activeMenu) {
+        for (auto& button : activeMenu->getRenderObjects()) {
+            renderer.addObjectsToRender(button);
+        }
+    }
+
+    playing_level_id = level.play();
 }
 
 void Game::handleEvents() {
@@ -47,29 +55,29 @@ void Game::handleEvents() {
 }
 
 void Game::update() {
-    const sf::Vector2u windowSize = window.getSize();
     const float deltaSeconds = clock.restart().asSeconds();
-    const float groundY = static_cast<float>(windowSize.y) - groundMargin;
+    player.update(deltaSeconds);
 
-    player.update(deltaSeconds, groundY);
+    this->currentLevel = levels[playing_level_id].isLevelPlaying()
+                          ? &levels[playing_level_id]
+                          : nullptr;
 
-    for (Obstacle& obstacle : obstacles) {
-        obstacle.update(
-            deltaSeconds,
-            static_cast<float>(windowSize.x),
-            groundY
-        );
-        if (player.collidesWith(obstacle)) {
-            reset();
-            break;
-        }
+    if (currentLevel) {
+        currentLevel->update(deltaSeconds);
+    }
+
+    debugPrintTimer += deltaSeconds;
+    if (debugPrintTimer >= 0.5f) {
+        std::cout << *this << '\n';
+        debugPrintTimer = 0.f;
     }
 }
 
 void Game::reset() {
-    player.reset();
-    for (Obstacle& obstacle : obstacles) {
-        obstacle.reset();
+    if (currentLevel) {
+        currentLevel->reset();
+    } else {
+        player.reset();
     }
     clock.restart();
 }
@@ -90,10 +98,7 @@ void Game::run() {
 
 std::ostream& operator<<(std::ostream& os, const Game& game) {
     os << "Game{\n"
-       << game.player << "\n";
-    for (const Obstacle& obstacle : game.obstacles) {
-        os << obstacle << "\n";
-    }
-    os << game.renderer << "}";
+       << game.player << "\n"
+       << game.renderer << "}";
     return os;
 }
