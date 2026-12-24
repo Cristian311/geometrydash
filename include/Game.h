@@ -18,7 +18,7 @@ enum class GameState {
 
 class Game {
 private:
-    sf::RenderWindow& window;
+    sf::RenderWindow* window;
     RenderHandler renderer;
     Player player;
 

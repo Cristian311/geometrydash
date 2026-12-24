@@ -5,13 +5,13 @@ constexpr float obstacleWidth = 60.f;
 constexpr float obstacleHeight = 60.f;
 
 Game::Game(sf::RenderWindow& renderWindow)
-    : window(renderWindow),
+    : window(&renderWindow),
       renderer(renderWindow),
       player(sf::Color::Green),
-      menuHandler(renderWindow.getSize()) {
-    const sf::Vector2u windowSize = window.getSize();
+      menuHandler(renderWindow) {
     //window settings
-    window.setVerticalSyncEnabled(true);
+    const sf::Vector2u windowSize = window->getSize();
+    window->setVerticalSyncEnabled(true);
     renderer.changeWindowName("Geometry Dash");
     renderer.setResolution(static_cast<int>(windowSize.x), static_cast<int>(windowSize.y));
 
@@ -25,32 +25,37 @@ Game::Game(sf::RenderWindow& renderWindow)
         obstacleHeight
     );
     level.addObstacle(initialObstacle);
+    player.setPosition({1.25f, 0.f});
+    
+    //main menu init
+    Menu* activeMenu = menuHandler.getActiveMenu();
 
+    //add objects to render
     for (const auto& levelObject : level.getLevelObjects()) {
         renderer.addObjectsToRender(levelObject->getShape());
     }
-    player.setPosition({1.25f, 0.f});
     renderer.addObjectsToRender(player.getShape());
-    
-    Menu* activeMenu = menuHandler.getActiveMenu();
     if (activeMenu) {
-        for (auto& button : activeMenu->getRenderObjects()) {
+        for (auto& button : activeMenu->getMenuButtons()) {
             renderer.addObjectsToRender(button);
         }
     }
 
+    //play
     playing_level_id = level.play();
 }
 
 void Game::handleEvents() {
-    while (const std::optional event = window.pollEvent()) {
+    while (const std::optional event = window->pollEvent()) {
         if (event->is<sf::Event::Closed>()) {
-            window.close();
+            window->close();
         }
         if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>();
             keyPressed && keyPressed->code == sf::Keyboard::Key::Space) {
             player.jump();
         }
+        if(menuHandler.getActiveMenu())
+            menuHandler.handleEvents(event);
     }
 }
 
@@ -66,6 +71,8 @@ void Game::update() {
         currentLevel->update(deltaSeconds);
     }
 
+
+    //print debug info every 0.5 seconds
     debugPrintTimer += deltaSeconds;
     if (debugPrintTimer >= 0.5f) {
         std::cout << *this << '\n';
@@ -83,13 +90,13 @@ void Game::reset() {
 }
 
 void Game::render() {
-    window.clear(sf::Color::Black);
+    window->clear(sf::Color::Black);
     renderer.update();
-    window.display();
+    window->display();
 }
 
 void Game::run() {
-    while (window.isOpen()) {
+    while (window->isOpen()) {
         handleEvents();
         update();
         render();
