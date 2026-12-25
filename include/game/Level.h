@@ -4,13 +4,13 @@
 #include <memory>
 #include <string>
 #include <vector>
-#include <VertexArrayRenderObject.h>
-#include <RectangleRenderObject.h>
-#include <Obstacle.h>
-#include <LevelObject.h>
-#include "Player.h"
-#include "Block.h"
-#include <Grid.h>
+#include "render/VertexArrayRenderObject.h"
+#include "render/RectangleRenderObject.h"
+#include "game/Obstacle.h"
+#include "game/LevelObject.h"
+#include "game/Player.h"
+#include "game/Block.h"
+#include "game/Grid.h"
 
 constexpr float GridHeight = 64.f;
 constexpr float GridWidth = 64.f;
@@ -38,7 +38,6 @@ private:
     LevelDifficulty difficulty;
     Speed speed;
     Player* player;
-    Grid grid;
 
     std::vector<std::unique_ptr<LevelObject>> levelObjects;
     std::size_t pivot = 0;

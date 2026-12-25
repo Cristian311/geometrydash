@@ -1,10 +1,10 @@
 #pragma once
 
 #include <ostream>
-#include "RenderHandler.h"
-#include "Player.h"
-#include "Level.h"
-#include <MenuHandler.h>
+#include "render/RenderHandler.h"
+#include "game/Player.h"
+#include "game/Level.h"
+#include "menu/MenuHandler.h"
 
 enum class GameState {
     Main_Menu,

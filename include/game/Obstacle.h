@@ -1,8 +1,8 @@
 #pragma once
 
 #include <ostream>
-#include <LevelObject.h>
-#include <VertexArrayRenderObject.h>
+#include "game/LevelObject.h"
+#include "render/VertexArrayRenderObject.h"
 
 class Obstacle : public LevelObject {
 private:
@@ -19,7 +19,7 @@ public:
     Obstacle(const Obstacle& other) = default;
     Obstacle& operator=(const Obstacle& other) = default;
 
-    void update(float cameraGridX, const Grid& grid) override;
+    void update(float cameraGridX) override;
     void reset() override;
     sf::FloatRect getBounds() const { return {shape.getPosition(), {width, height}}; }
 

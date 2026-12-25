@@ -1,4 +1,4 @@
-#include "Game.h"
+#include "game/Game.h"
 #include <iostream>
 
 constexpr float obstacleWidth = 60.f;

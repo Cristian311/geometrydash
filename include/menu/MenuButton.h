@@ -1,7 +1,7 @@
 #pragma once
 
-#include <TextRenderObject.h>
-#include <RectangleRenderObject.h>
+#include "render/TextRenderObject.h"
+#include "render/RectangleRenderObject.h"
 #include <iostream>
 #include <functional>
 #include <string>

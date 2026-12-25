@@ -1,4 +1,4 @@
-#include "VertexArrayRenderObject.h"
+#include "render/VertexArrayRenderObject.h"
 
 VertexArrayRenderObject::VertexArrayRenderObject(
     sf::PrimitiveType primitiveType,

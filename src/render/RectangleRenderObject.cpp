@@ -1,4 +1,4 @@
-#include "RectangleRenderObject.h"
+#include "render/RectangleRenderObject.h"
 
 RectangleRenderObject::RectangleRenderObject(sf::Vector2f size, sf::Color color)
     : rectangle(size) {

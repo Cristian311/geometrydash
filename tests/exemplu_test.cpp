@@ -12,8 +12,8 @@
 #include <string>
 
 #include "Example.h"      // the library under test; include/ comes from oop
-#include "Obstacle.h"
-#include "Player.h"
+#include "game/Obstacle.h"
+#include "game/Player.h"
 
 static_assert(Example::limit > 0, "the invariant below assumes a positive limit");
 

@@ -1,4 +1,4 @@
-#include "TextRenderObject.h"
+#include "render/TextRenderObject.h"
 
 TextRenderObject::TextRenderObject(const sf::Font& font, const std::string& textString)
     : text(font, textString) {

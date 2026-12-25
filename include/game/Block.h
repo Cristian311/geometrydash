@@ -1,8 +1,8 @@
 #pragma once
 
 #include <ostream>
-#include <LevelObject.h>
-#include <RectangleRenderObject.h>
+#include "game/LevelObject.h"
+#include "render/RectangleRenderObject.h"
 
 class Block : public LevelObject {
 private:
@@ -18,7 +18,7 @@ public:
     Block& operator=(const Block& other) = default;
 
     sf::FloatRect getBounds() const { return {shape.getPosition(), shape.getSize()}; }
-    void update(float cameraGridX, const Grid& grid) override;
+    void update(float cameraGridX) override;
     void reset() { return;}
     RectangleRenderObject& getShape() override { return shape; }
     const RectangleRenderObject& getShape() const override { return shape; }

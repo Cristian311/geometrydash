@@ -1,7 +1,7 @@
 #pragma once
 
-#include <Menu.h>
-#include <Grid.h>
+#include "menu/Menu.h"
+#include "game/Grid.h"
 #include <iostream>
 #include <optional>
 #include <vector>

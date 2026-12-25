@@ -1,5 +1,5 @@
 #include <SFML/Graphics.hpp>
-#include <Game.h>
+#include "game/Game.h"
 
 int main() {
     sf::RenderWindow window(sf::VideoMode({800, 600}), "Geometry Dash");

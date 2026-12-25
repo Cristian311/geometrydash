@@ -2,7 +2,7 @@
 
 #include <ostream>
 #include <SFML/Graphics.hpp>
-#include <RenderObject.h>
+#include "render/RenderObject.h"
 #include <vector>
 
 class VertexArrayRenderObject : public RenderObject {

@@ -1,4 +1,4 @@
-#include "MenuButton.h"
+#include "menu/MenuButton.h"
 
 void MenuButton::draw(sf::RenderTarget& target, sf::RenderStates states) const {
     states.transform *= getTransform();

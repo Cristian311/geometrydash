@@ -1,4 +1,4 @@
-#include "MenuHandler.h"
+#include "menu/MenuHandler.h"
 
 MenuHandler::MenuHandler(sf::RenderWindow& renderWindow) : window(&renderWindow) {
     if (!font.openFromFile("textures/pusab/PUSAB___.otf")) {

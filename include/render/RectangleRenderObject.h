@@ -2,7 +2,7 @@
 
 #include <ostream>
 #include <SFML/Graphics.hpp>
-#include <RenderObject.h>
+#include "render/RenderObject.h"
 
 class RectangleRenderObject : public RenderObject {
 private:

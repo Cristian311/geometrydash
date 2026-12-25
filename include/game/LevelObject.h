@@ -1,7 +1,7 @@
 #pragma once
 #include "SFML/Graphics.hpp"
-#include <RenderObject.h>
-#include <Grid.h>
+#include "render/RenderObject.h"
+#include "game/Grid.h"
 class LevelObject
 {
 protected:
@@ -21,7 +21,7 @@ public:
     virtual RenderObject& getShape() = 0;
     virtual const RenderObject& getShape() const = 0;
     
-    virtual void update(float /*cameraGridX*/, const Grid& /*grid*/) {}
+    virtual void update(float /*cameraGridX*/) {}
     virtual void reset() {}
     sf::Vector2f getGridPosition() const { return gridPosition; }
     void setGridPosition(sf::Vector2f pos) { gridPosition = pos; }

@@ -1,5 +1,5 @@
-#include "Obstacle.h"
-#include "Grid.h"
+#include "game/Obstacle.h"
+#include "game/Grid.h"
 Obstacle::Obstacle(sf::Vector2f gridPosition, float width, float height,
                     float scale, sf::Angle rotation)
     : LevelObject(gridPosition, scale, rotation),

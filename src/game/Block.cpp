@@ -1,4 +1,4 @@
-#include "Block.h"
+#include "game/Block.h"
 
 Block::Block(sf::Vector2f gridPosition, sf::Vector2f size, sf::Color color,
              float scale, sf::Angle rotation)

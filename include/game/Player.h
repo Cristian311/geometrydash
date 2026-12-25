@@ -1,8 +1,8 @@
 #pragma once
 
 #include <ostream>
-#include <RectangleRenderObject.h>
-#include <Grid.h>
+#include "render/RectangleRenderObject.h"
+#include "game/Grid.h"
 class Obstacle;
 
 class Player {

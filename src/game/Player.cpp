@@ -1,5 +1,5 @@
-#include "Player.h"
-#include "Obstacle.h"
+#include "game/Player.h"
+#include "game/Obstacle.h"
 
 Player::Player(sf::Color color)
     : shape({grid.getCellWidth(), grid.getCellHeight()}, color) {
