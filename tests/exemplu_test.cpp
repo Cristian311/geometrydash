@@ -71,9 +71,8 @@ int main() {
     assert(playerName == "Player");
 
     std::cerr << "Collision tests\n";
-    Grid grid;
     Obstacle obstacle({1.f, 0.f}, 60.f, 60.f);
-    obstacle.update(0.f, grid);
+    obstacle.update(0.f, Grid::getInstance());
     player.setPosition({1.f, 0.f});
     assert(player.collidesWith(obstacle));
     obstacle.getShape().setPosition({500.f, 40.f});

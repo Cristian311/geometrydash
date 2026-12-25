@@ -2,24 +2,24 @@
 #include "game/Obstacle.h"
 
 Player::Player(sf::Color color)
-    : shape({grid.getCellWidth(), grid.getCellHeight()}, color) {
+    : shape({Grid::getInstance().getCellWidth(), Grid::getInstance().getCellHeight()}, color) {
 }
 
 void Player::setPosition(const sf::Vector2f& gridPos) {
     startPosition = gridPos;
     gridPosition = gridPos;
-    shape.setPosition(grid.gridToScreen(gridPosition, 0.f));
+    shape.setPosition(Grid::getInstance().gridToScreen(gridPosition, 0.f));
 }
 
 void Player::jump() {
     if (onGround) {
-        verticalSpeed = 650.f / grid.getCellHeight();
+        verticalSpeed = 650.f / Grid::getInstance().getCellHeight();
         onGround = false;
     }
 }
 
 void Player::update(float deltaSeconds) {
-    const float gravity = 1400.f / grid.getCellHeight();
+    const float gravity = 1400.f / Grid::getInstance().getCellHeight();
     verticalSpeed -= gravity * deltaSeconds;
     gridPosition.y += verticalSpeed * deltaSeconds;
 
@@ -29,14 +29,14 @@ void Player::update(float deltaSeconds) {
         onGround = true;
     }
 
-    shape.setPosition(grid.gridToScreen(gridPosition, 0.f));
+    shape.setPosition(Grid::getInstance().gridToScreen(gridPosition, 0.f));
 }
 
 void Player::reset() {
     gridPosition = startPosition;
     verticalSpeed = 0.f;
     onGround = true;
-    shape.setPosition(grid.gridToScreen(gridPosition, 0.f));
+    shape.setPosition(Grid::getInstance().gridToScreen(gridPosition, 0.f));
 }
 
 bool Player::collidesWith(const Obstacle& obstacle) const {

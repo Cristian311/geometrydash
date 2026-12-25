@@ -55,11 +55,11 @@ void Level::update(const float deltaSeconds) {
     const float speedBlocksPerSecond = getSpeed(this->speed);
 
     playtime += deltaSeconds;
-    currentPlayerPosition = playtime * grid.getCellWidth() * speedBlocksPerSecond;
-    currentPlayerGridX = currentPlayerPosition / grid.getCellWidth();
+    currentPlayerPosition = playtime * Grid::getInstance().getCellWidth() * speedBlocksPerSecond;
+    currentPlayerGridX = currentPlayerPosition / Grid::getInstance().getCellWidth();
 
     for (const auto& lvlobj : levelObjects) {
-        lvlobj->update(currentPlayerGridX, grid);
+        lvlobj->update(currentPlayerGridX);
         if (auto* obstacle = dynamic_cast<Obstacle*>(lvlobj.get())) {
             if (player->collidesWith(*obstacle)) {
                 reset();

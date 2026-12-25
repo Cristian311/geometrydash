@@ -7,7 +7,6 @@ class Obstacle;
 
 class Player {
 private:
-    Grid grid;
     RectangleRenderObject shape;
     sf::Vector2f startPosition{0.f, 0.f};
     sf::Vector2f gridPosition{0.f, 0.f};

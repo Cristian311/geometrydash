@@ -8,7 +8,6 @@ private:
     float cellHeight;
     float groundY;
 
-public:
     explicit Grid(float cellWidth = 64.f,
                   float cellHeight = 64.f,
                   float screenHeight = 600.f,
@@ -16,6 +15,14 @@ public:
         : cellWidth(cellWidth),
           cellHeight(cellHeight),
           groundY(screenHeight - static_cast<float>(groundRowFromBottom) * cellHeight) {}
+public:
+    Grid(const Grid&) = delete;
+    Grid& operator=(const Grid&) = delete;
+
+    static Grid& getInstance() {
+        static Grid instance;
+        return instance;
+    }
 
     float getCellWidth() const { return cellWidth; }
     float getCellHeight() const { return cellHeight; }
