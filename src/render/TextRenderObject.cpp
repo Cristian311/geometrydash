@@ -1,7 +1,7 @@
 #include "render/TextRenderObject.h"
 
-TextRenderObject::TextRenderObject(const sf::Font& font, const std::string& textString)
-    : text(font, textString) {
+TextRenderObject::TextRenderObject( const std::string& textString)
+    : text(ResourceManager::getInstance().getFont(), textString) {
     const sf::FloatRect bounds = text.getLocalBounds();
     text.setOrigin(bounds.position + bounds.size * 0.5f);
 }
