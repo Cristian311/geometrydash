@@ -16,11 +16,10 @@ enum class GameState {
     Settings
 };
 
-class Game {
+class GameManager {
 private:
     sf::RenderWindow* window;
     RenderHandler renderer;
-    Player player;
 
     std::vector<Level> levels;
     Level* currentLevel = nullptr;
@@ -31,13 +30,21 @@ private:
     sf::Clock clock;
     float debugPrintTimer = 0.f;
 
+    explicit GameManager(sf::RenderWindow& renderWindow);
     void handleEvents();
     void update();
     void render();
     void reset();
 
 public:
-    explicit Game(sf::RenderWindow& renderWindow);
+    GameManager(const GameManager&) = delete;
+    GameManager& operator=(const GameManager&) = delete;
+
+    static GameManager& getInstance(sf::RenderWindow& renderWindow) {
+        static GameManager instance(renderWindow);
+        return instance;
+    }
+
     void run();
-    friend std::ostream& operator<<(std::ostream& os, const Game& game);
+    friend std::ostream& operator<<(std::ostream& os, const GameManager& game);
 };

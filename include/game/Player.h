@@ -13,8 +13,16 @@ private:
     float verticalSpeed = 0.f;
     bool onGround = true;
 
-public:
     explicit Player(sf::Color color = sf::Color::Green);
+
+public:
+    Player(const Player&) = delete;
+    Player& operator=(const Player&) = delete;
+
+    static Player& getInstance() {
+        static Player instance;
+        return instance;
+    }
 
     void setPosition(const sf::Vector2f& position);
     void jump();

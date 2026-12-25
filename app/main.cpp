@@ -1,10 +1,10 @@
 #include <SFML/Graphics.hpp>
-#include "game/Game.h"
+#include "game/GameManager.h"
 
 int main() {
     sf::RenderWindow window(sf::VideoMode({800, 600}), "Geometry Dash");
 
-    Game game(window);
+    GameManager& game = GameManager::getInstance(window);
     game.run();
 
     return 0;

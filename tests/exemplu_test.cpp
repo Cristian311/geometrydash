@@ -56,7 +56,7 @@ int main() {
     assert(threw && "the constructor must not hand out a broken object either");
 
     std::cerr << "Player jump tests\n";
-    Player player;
+    Player& player = Player::getInstance();
     player.setPosition({1.f, 0.f});
     const float groundScreenY = player.getShape().getPosition().y;
     player.getShape().setName("Player");

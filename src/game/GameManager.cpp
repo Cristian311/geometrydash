@@ -1,19 +1,20 @@
-#include "game/Game.h"
+#include "game/GameManager.h"
 #include <iostream>
 
 constexpr float obstacleWidth = 60.f;
 constexpr float obstacleHeight = 60.f;
 
-Game::Game(sf::RenderWindow& renderWindow)
+GameManager::GameManager(sf::RenderWindow& renderWindow)
     : window(&renderWindow),
       renderer(renderWindow),
-      player(sf::Color::Green),
       menuHandler(renderWindow) {
     //window settings
     const sf::Vector2u windowSize = window->getSize();
     window->setVerticalSyncEnabled(true);
     renderer.changeWindowName("Geometry Dash");
     renderer.setResolution(static_cast<int>(windowSize.x), static_cast<int>(windowSize.y));
+
+    Player& player = Player::getInstance();
 
     //level init
     Level& level = levels.emplace_back("Stereo Madness", 0, 1, LevelDifficulty::Easy, &player);
@@ -45,23 +46,23 @@ Game::Game(sf::RenderWindow& renderWindow)
     playing_level_id = level.play();
 }
 
-void Game::handleEvents() {
+void GameManager::handleEvents() {
     while (const std::optional event = window->pollEvent()) {
         if (event->is<sf::Event::Closed>()) {
             window->close();
         }
         if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>();
             keyPressed && keyPressed->code == sf::Keyboard::Key::Space) {
-            player.jump();
+            Player::getInstance().jump();
         }
         if(menuHandler.getActiveMenu())
             menuHandler.handleEvents(event);
     }
 }
 
-void Game::update() {
+void GameManager::update() {
     const float deltaSeconds = clock.restart().asSeconds();
-    player.update(deltaSeconds);
+    Player::getInstance().update(deltaSeconds);
 
     this->currentLevel = levels[playing_level_id].isLevelPlaying()
                           ? &levels[playing_level_id]
@@ -80,22 +81,22 @@ void Game::update() {
     }
 }
 
-void Game::reset() {
+void GameManager::reset() {
     if (currentLevel) {
         currentLevel->reset();
     } else {
-        player.reset();
+        Player::getInstance().reset();
     }
     clock.restart();
 }
 
-void Game::render() {
+void GameManager::render() {
     window->clear(sf::Color::Black);
     renderer.update();
     window->display();
 }
 
-void Game::run() {
+void GameManager::run() {
     while (window->isOpen()) {
         handleEvents();
         update();
@@ -103,9 +104,9 @@ void Game::run() {
     }
 }
 
-std::ostream& operator<<(std::ostream& os, const Game& game) {
-    os << "Game{\n"
-       << game.player << "\n"
+std::ostream& operator<<(std::ostream& os, const GameManager& game) {
+    os << "GameManager{\n"
+       << Player::getInstance() << "\n"
        << game.renderer << "}";
     return os;
 }
