@@ -1,5 +1,10 @@
 #include "menu/MenuButton.h"
 
+MenuButton::MenuButton(const std::string& buttonString, const sf::Vector2f size)
+    : buttonString(buttonString), textObject(buttonString), rectangleObject(size, color) {
+        textObject.setPosition(size * 0.5f);
+    }
+
 void MenuButton::draw(sf::RenderTarget& target, sf::RenderStates states) const {
     states.transform *= getTransform();
     target.draw(rectangleObject, states);

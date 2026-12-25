@@ -46,5 +46,6 @@ public:
     }
 
     void run();
+    const sf::Vector2u getWindowSize() const { return window->getSize();}
     friend std::ostream& operator<<(std::ostream& os, const GameManager& game);
 };

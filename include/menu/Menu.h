@@ -4,6 +4,13 @@
 #include <iostream>
 #include <vector>
 
+enum class MenuType {
+    Main_Menu,
+    Pause,
+    Levels,
+    Customize,
+    Settings,
+};
 class Menu {
 private:
     sf::RenderWindow* window = nullptr;
