@@ -8,6 +8,12 @@ void Menu::update() {
 
 }
 
+void Menu::draw(sf::RenderTarget& target) const {
+    for (const auto& button : menuButtons) {
+        target.draw(button);
+    }
+}
+
 std::ostream& operator<<(std::ostream& os, const Menu& menu) {
     os << "Menu{isActive: " << (menu.isActive ? "true" : "false")
        << ", buttons: " << menu.menuButtons.size() << " [";

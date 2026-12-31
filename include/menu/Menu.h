@@ -11,6 +11,13 @@ enum class MenuType {
     Customize,
     Settings,
 };
+
+enum class MenuAction {
+    Play,
+    Settings,
+    Quit,
+    Back,
+};
 class Menu {
 private:
     sf::RenderWindow* window = nullptr;
@@ -23,6 +30,7 @@ public:
     void setIsActive(bool state) {isActive = state;}
     bool getIsActive() const {return isActive;}
     void update();
+    void draw(sf::RenderTarget& target) const;
     std::vector<MenuButton>& getMenuButtons() {return menuButtons;}
     friend std::ostream& operator<<(std::ostream& os, const Menu& menu);
 };

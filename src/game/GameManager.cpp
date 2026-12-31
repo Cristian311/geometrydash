@@ -1,5 +1,7 @@
 #include "game/GameManager.h"
 #include <iostream>
+#include <string>
+#include <vector>
 
 constexpr float obstacleWidth = 60.f;
 constexpr float obstacleHeight = 60.f;
@@ -27,23 +29,63 @@ GameManager::GameManager(sf::RenderWindow& renderWindow)
     );
     level.addObstacle(initialObstacle);
     player.setPosition({1.25f, 0.f});
-    
-    //main menu init
-    Menu* activeMenu = menuHandler.getActiveMenu();
 
-    //add objects to render
+    //build level list for menu
+    std::vector<std::string> levelNames;
+    for (const auto& lvl : levels) {
+        levelNames.push_back(lvl.getName());
+    }
+
+    //menu setup
+    menuHandler.setupLevelsMenu(
+        levelNames,
+        [this](std::size_t levelIndex) {
+            startLevel(levelIndex);
+        },
+        [this](MenuAction action) {
+            handleMenuAction(action);
+        }
+    );
+    menuHandler.setupMainMenu([this](MenuAction action) {
+        handleMenuAction(action);
+    });
+}
+
+void GameManager::handleMenuAction(MenuAction action) {
+    switch (action) {
+        case MenuAction::Play:
+            menuHandler.showLevelsMenu();
+            break;
+        case MenuAction::Back:
+            menuHandler.showMainMenu();
+            break;
+        case MenuAction::Settings:
+            std::cout << "Settings\n";
+            break;
+        case MenuAction::Quit:
+            window->close();
+            break;
+    }
+}
+
+void GameManager::startLevel(std::size_t index) {
+    if (index >= levels.size()) {
+        return;
+    }
+
+    renderer.clearObjects();
+    Level& level = levels[index];
     for (const auto& levelObject : level.getLevelObjects()) {
         renderer.addObjectsToRender(levelObject->getShape());
     }
-    renderer.addObjectsToRender(player.getShape());
-    if (activeMenu) {
-        for (auto& button : activeMenu->getMenuButtons()) {
-            renderer.addObjectsToRender(button);
-        }
-    }
+    renderer.addObjectsToRender(Player::getInstance().getShape());
 
-    //play
-    playing_level_id = level.play();
+    level.play();
+    currentLevel = &level;
+    level.reset();
+    clock.restart();
+
+    menuHandler.clearActiveMenu();
 }
 
 void GameManager::handleEvents() {
@@ -51,27 +93,29 @@ void GameManager::handleEvents() {
         if (event->is<sf::Event::Closed>()) {
             window->close();
         }
-        if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>();
-            keyPressed && keyPressed->code == sf::Keyboard::Key::Space) {
-            Player::getInstance().jump();
+        if (currentLevel) {
+            if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>();
+                keyPressed && keyPressed->code == sf::Keyboard::Key::Space) {
+                Player::getInstance().jump();
+            }
         }
-        if(menuHandler.getActiveMenu())
+        if (menuHandler.getActiveMenu()) {
             menuHandler.handleEvents(event);
+        }
     }
 }
 
 void GameManager::update() {
     const float deltaSeconds = clock.restart().asSeconds();
-    Player::getInstance().update(deltaSeconds);
 
-    this->currentLevel = levels[playing_level_id].isLevelPlaying()
-                          ? &levels[playing_level_id]
-                          : nullptr;
-
-    if (currentLevel) {
-        currentLevel->update(deltaSeconds);
+    if (currentLevel && !currentLevel->isLevelPlaying()) {
+        currentLevel = nullptr;
     }
 
+    if (currentLevel) {
+        Player::getInstance().update(deltaSeconds);
+        currentLevel->update(deltaSeconds);
+    }
 
     //print debug info every 0.5 seconds
     debugPrintTimer += deltaSeconds;
@@ -93,6 +137,7 @@ void GameManager::reset() {
 void GameManager::render() {
     window->clear(sf::Color::Black);
     renderer.update();
+    menuHandler.draw(*window);
     window->display();
 }
 

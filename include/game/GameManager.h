@@ -23,7 +23,6 @@ private:
 
     std::vector<Level> levels;
     Level* currentLevel = nullptr;
-    int playing_level_id = -1;
     
     MenuHandler menuHandler;
 
@@ -35,6 +34,8 @@ private:
     void update();
     void render();
     void reset();
+    void startLevel(std::size_t index);
+    void handleMenuAction(MenuAction action);
 
 public:
     GameManager(const GameManager&) = delete;

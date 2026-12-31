@@ -27,6 +27,6 @@ public:
     void setButtonString(const std::string& text) {buttonString = text;}
     void setOnClick(std::function<void()> cb) {onClick = cb;}
     void click() const {if (onClick) onClick();}
-    const bool isButtonHovered(const sf::Vector2i& mousePos) const;
+    bool isButtonHovered(const sf::Vector2i& mousePos) const;
     friend std::ostream& operator<<(std::ostream& os, const MenuButton& button);
 };

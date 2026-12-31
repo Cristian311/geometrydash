@@ -8,6 +8,10 @@ void RenderHandler::addObjectsToRender(RenderObject& object) {
     renderObjects.push_back(&object);
 }
 
+void RenderHandler::clearObjects() {
+    renderObjects.clear();
+}
+
 void RenderHandler::update() {
     for (auto* object : renderObjects) {
         object->update();

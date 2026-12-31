@@ -16,6 +16,7 @@ public:
     void setResolution(int x, int y);
     void changeWindowName(const std::string& name);
     void addObjectsToRender(RenderObject& object);
+    void clearObjects();
     void update();
     static void consoleWrite(const std::string& message);
     friend std::ostream& operator<<(std::ostream& os, const RenderHandler& obj);
